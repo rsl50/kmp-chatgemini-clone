@@ -1,0 +1,19 @@
+# Gradle
+.gradle/
+build/
+*.local.properties
+
+# Android
+/local.properties
+*.keystore
+!debug.keystore
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Env / secrets
+*.env
+.env
+local.properties

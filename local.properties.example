@@ -1,0 +1,4 @@
+# Copy this file to local.properties and fill in your key
+# NEVER commit local.properties to version control!
+sdk.dir=/path/to/your/android/sdk
+OPENAI_API_KEY=sk-your-key-here
