@@ -1,4 +1,4 @@
-rootProject.name = "KmpChatGptClone"
+rootProject.name = "KmpGeminiClone"
 
 pluginManagement {
     repositories {

@@ -1,3 +1,7 @@
+import java.util.Properties
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.kotlinMultiplatform)
@@ -5,24 +9,42 @@ plugins {
     alias(libs.plugins.composeCompiler)
 }
 
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) {
+        file.reader(Charsets.UTF_8).use { load(it) }
+    }
+}
+
 kotlin {
-    androidTarget()
+    androidTarget {
+        @OptIn(ExperimentalKotlinGradlePluginApi::class)
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_17)
+        }
+    }
 }
 
 android {
-    namespace = "br.com.robsonlima.chatgpt"
+    namespace = "br.com.robsonlima.chatkmp"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "br.com.robsonlima.chatgpt"
+        applicationId = "br.com.robsonlima.chatkmp"
         minSdk = 24
         targetSdk = 35
         versionCode = 1
         versionName = "1.0.0"
+        buildConfigField(
+            "String",
+            "GEMINI_API_KEY",
+            "\"${localProperties.getProperty("GEMINI_API_KEY", "")}\""
+        )
     }
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     packaging {

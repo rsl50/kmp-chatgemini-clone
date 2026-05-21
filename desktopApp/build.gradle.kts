@@ -32,25 +32,25 @@ val localProperties = Properties().apply {
 
 compose.desktop {
     application {
-        mainClass = "br.com.robsonlima.chatgpt.MainKt"
+        mainClass = "br.com.robsonlima.chatkmp.MainKt"
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = "KmpChatGptClone"
+            packageName = "KmpGeminiClone"
             packageVersion = "1.0.0"
-            description = "ChatGPT Clone built with Kotlin Multiplatform"
-            vendor = "Robson Vargas"
+            description = "Gemini Clone built with Kotlin Multiplatform"
+            vendor = "Robson Lima"
             linux { menuGroup = "Development" }
             windows { menuGroup = "Development" }
-            macOS { bundleID = "br.com.robsonlima.chatgpt" }
+            macOS { bundleID = "br.com.robsonlima.chatkmp" }
         }
     }
 }
 
 tasks.withType<JavaExec>().configureEach {
-    val apiKey = localProperties.getProperty("OPENAI_API_KEY")
-        ?: System.getenv("OPENAI_API_KEY")
+    val apiKey = localProperties.getProperty("GEMINI_API_KEY")
+        ?: System.getenv("GEMINI_API_KEY")
         .orEmpty()
     if (apiKey.isNotEmpty()) {
-        environment("OPENAI_API_KEY", apiKey)
+        environment("GEMINI_API_KEY", apiKey)
     }
 }

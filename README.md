@@ -1,8 +1,8 @@
 <div align="center">
 
-# 🤖 KMP ChatGPT Clone
+# 🤖 KMP Gemini Clone
 
-**Um clone fullstack do ChatGPT construído com Kotlin Multiplatform + Compose Multiplatform**
+**Um clone de chat com Gemini construído com Kotlin Multiplatform + Compose Multiplatform**
 
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.0.21-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Compose Multiplatform](https://img.shields.io/badge/Compose%20Multiplatform-1.7.0-4285F4?logo=jetpackcompose&logoColor=white)](https://www.jetbrains.com/lp/compose-multiplatform/)
@@ -10,7 +10,7 @@
 [![Koin](https://img.shields.io/badge/Koin-4.0.0-F5A623)](https://insert-koin.io)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-> Inspirado em [felipeAguiarCode/node-react-chatgpt-clone](https://github.com/felipeAguiarCode/node-react-chatgpt-clone), reescrito do zero em Kotlin Multiplatform — **um único codebase, múltiplas plataformas**.
+> Inspirado em [felipeAguiarCode/node-react-chatgpt-clone](https://github.com/felipeAguiarCode/node-react-chatgpt-clone), reescrito do zero em Kotlin Multiplatform com **Google AI Studio (Gemini)** — **um único codebase, múltiplas plataformas**.
 
 ![Preview](docs/preview.png)
 
@@ -43,8 +43,8 @@ Este projeto adota **Clean Architecture** com separação em camadas bem definid
 │   Message / Conversation / MessageRole               │
 ├─────────────────────────────────────────────────────┤
 │                        Data                          │
-│   ChatRepositoryImpl  →  OpenAiApiService            │
-│   ChatRequest / ChatResponse DTOs  (Ktor + SSE)      │
+│   ChatRepositoryImpl  →  GeminiApiService            │
+│   GeminiRequest / GeminiResponse DTOs  (Ktor + SSE)  │
 └─────────────────────────────────────────────────────┘
 ```
 
@@ -55,7 +55,7 @@ root
 ├── shared/                  ← Kotlin Multiplatform Library
 │   └── commonMain/          ← 100% do código de negócio e UI
 │       ├── data/
-│       │   ├── remote/dto/  ← ChatRequest, ChatResponse, MessageDto
+│       │   ├── remote/dto/  ← GeminiRequest, GeminiResponse
 │       │   └── repository/  ← ChatRepositoryImpl
 │       ├── domain/
 │       │   ├── model/       ← Message, Conversation, MessageRole
@@ -91,7 +91,7 @@ ChatEvent.OnSendMessage
     │
     ▼
 ChatViewModel
-    │─── SendMessageUseCase ──► ChatRepository ──► OpenAI API (SSE Stream)
+    │─── SendMessageUseCase ──► ChatRepository ──► Google AI Studio / Gemini API (SSE Stream)
     │                                                       │
     │◄──────────────────── Flow<String> (chunks) ──────────┘
     │
@@ -102,7 +102,7 @@ ChatUiState (streamingContent atualizado em tempo real)
 ChatScreen recomposição reativa
 ```
 
-O ViewModel consome o **Flow de streaming** do OpenAI SSE, acumulando tokens em `streamingContent` para exibição em tempo real — replicando a experiência do ChatGPT original.
+O ViewModel consome o **Flow de streaming** do Gemini SSE, acumulando tokens em `streamingContent` para exibição em tempo real — replicando a experiência de chat com resposta progressiva.
 
 ---
 
@@ -117,6 +117,7 @@ O ViewModel consome o **Flow de streaming** do OpenAI SSE, acumulando tokens em 
 | DI | Koin 4.0.0 | Injeção de dependências |
 | Async | Kotlin Coroutines + Flow | Concorrência e streaming |
 | ViewModel | lifecycle-viewmodel-compose | Gerenciamento de estado |
+| IA | Google AI Studio (Gemini) | Modelo `gemini-2.5-flash` |
 
 ---
 
@@ -127,13 +128,13 @@ O ViewModel consome o **Flow de streaming** do OpenAI SSE, acumulando tokens em 
 - **JDK 17+**
 - **Android Studio Koala** ou superior (com plugin KMP instalado)
 - **Xcode 15+** (somente para iOS)
-- **Chave de API da OpenAI** — [obtenha aqui](https://platform.openai.com/api-keys)
+- **Chave de API do Google AI Studio** — [obtenha aqui](https://aistudio.google.com/apikey)
 
 ### 1. Clone o repositório
 
 ```bash
-git clone https://github.com/seu-usuario/kmp-chatgpt-clone.git
-cd kmp-chatgpt-clone
+git clone https://github.com/seu-usuario/kmp-gemini-clone.git
+cd kmp-gemini-clone
 ```
 
 ### 2. Configure a API Key
@@ -142,7 +143,7 @@ Crie o arquivo `local.properties` na raiz (nunca commite este arquivo):
 
 ```properties
 sdk.dir=/caminho/para/seu/android/sdk
-OPENAI_API_KEY=sk-sua-chave-aqui
+GEMINI_API_KEY=sua-chave-google-ai-studio-aqui
 ```
 
 ### 3. Android
@@ -186,6 +187,7 @@ Abra `iosApp/iosApp.xcodeproj` no Xcode e execute no simulador ou device.
 | DI | Nenhum | Koin |
 | Streaming | Axios chunks | Ktor SSE + Kotlin Flow |
 | Reatividade | React re-render | Compose recomposição |
+| Provedor de IA | OpenAI | Google AI Studio (Gemini) |
 
 ---
 
@@ -202,6 +204,9 @@ Ktor é o único cliente HTTP com suporte nativo a todas as plataformas KMP (And
 
 ### Por que Koin em vez de Hilt?
 Hilt é Android-only. Koin funciona em todas as plataformas KMP com a mesma API, mantendo os módulos de DI no `commonMain`.
+
+### Por que Google AI Studio (Gemini)?
+A API Gemini oferece streaming via SSE, boa relação custo/desempenho com modelos como `gemini-2.5-flash` e chaves gratuitas para desenvolvimento via [Google AI Studio](https://aistudio.google.com/).
 
 ---
 
@@ -222,5 +227,5 @@ Distribuído sob a licença MIT. Veja `LICENSE` para mais informações.
 ---
 
 <div align="center">
-  Feito com ❤️ por <strong>Robson Vargas</strong> • Senior Android Developer & Tech Lead
+  Feito com ❤️ por <strong>Robson Lima</strong> • Senior Android Developer & Tech Lead
 </div>

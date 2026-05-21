@@ -78,7 +78,7 @@ kotlin {
 }
 
 android {
-    namespace = "br.com.robsonlima.chatgpt.shared"
+    namespace = "br.com.robsonlima.chatkmp.shared"
     compileSdk = 35
     defaultConfig {
         minSdk = 24

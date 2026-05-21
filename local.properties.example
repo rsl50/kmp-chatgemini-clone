@@ -1,4 +1,5 @@
 # Copy this file to local.properties and fill in your key
 # NEVER commit local.properties to version control!
+# Get your Gemini API key at https://aistudio.google.com/apikey
 sdk.dir=/path/to/your/android/sdk
-OPENAI_API_KEY=sk-your-key-here
+GEMINI_API_KEY=your-google-ai-studio-key-here
