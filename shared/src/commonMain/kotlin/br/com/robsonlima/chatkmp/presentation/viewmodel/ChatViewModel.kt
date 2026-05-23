@@ -17,14 +17,29 @@ import kotlinx.coroutines.launch
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
+/**
+ * MVI [ViewModel] for the shared chat feature.
+ *
+ * Reduces [ChatEvent] into [ChatUiState], streams Gemini tokens into [ChatUiState.streamingContent],
+ * and appends a final assistant [Message] when the flow completes.
+ *
+ * @param sendMessageUseCase Domain entry point for outbound messages.
+ */
 @OptIn(ExperimentalUuidApi::class)
 class ChatViewModel(
     private val sendMessageUseCase: SendMessageUseCase
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ChatUiState())
+
+    /** Observable chat UI state for Compose collectors. */
     val uiState: StateFlow<ChatUiState> = _uiState.asStateFlow()
 
+    /**
+     * Dispatches a [ChatEvent] to the appropriate handler.
+     *
+     * @param event Intent from the UI layer.
+     */
     fun onEvent(event: ChatEvent) {
         when (event) {
             is ChatEvent.OnInputChanged -> onInputChanged(event.text)

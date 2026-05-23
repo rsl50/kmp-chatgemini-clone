@@ -10,7 +10,7 @@
 [![Koin](https://img.shields.io/badge/Koin-4.0.0-F5A623)](https://insert-koin.io)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-> Inspirado em [felipeAguiarCode/node-react-chatgpt-clone](https://github.com/felipeAguiarCode/node-react-chatgpt-clone), reescrito do zero em Kotlin Multiplatform com **Google AI Studio (Gemini)** — **um único codebase, múltiplas plataformas**.
+> Inspirado em [felipeAguiarCode/node-react-chatgpt-clone](https://github.com/felipeAguiarCode/node-react-chatgpt-clone), reescrito do zero em Kotlin Multiplatform com **Claude Code and Cursor** — **um único codebase, múltiplas plataformas**.
 
 ![Preview](docs/preview.png)
 

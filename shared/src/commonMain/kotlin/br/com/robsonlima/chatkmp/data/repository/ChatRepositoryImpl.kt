@@ -9,6 +9,14 @@ import br.com.robsonlima.chatkmp.domain.model.MessageRole
 import br.com.robsonlima.chatkmp.domain.repository.ChatRepository
 import kotlinx.coroutines.flow.Flow
 
+/**
+ * [ChatRepository] implementation backed by [GeminiApiService].
+ *
+ * Maps domain [Message] and [MessageRole] values to Gemini `contents` and delegates streaming
+ * to the remote API.
+ *
+ * @param apiService Low-level Gemini HTTP client.
+ */
 class ChatRepositoryImpl(
     private val apiService: GeminiApiService
 ) : ChatRepository {

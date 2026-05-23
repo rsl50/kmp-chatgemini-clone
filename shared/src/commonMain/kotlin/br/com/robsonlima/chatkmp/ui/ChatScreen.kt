@@ -40,6 +40,13 @@ private val TextSecondary = Color(0xFF8E8EA0)
 private val InputBg = Color(0xFF40414F)
 private val BorderColor = Color(0xFF565869)
 
+/**
+ * Root chat composable for all platforms (Android, iOS, Desktop).
+ *
+ * Resolves [ChatViewModel] from Koin and delegates rendering to [ChatScreenContent].
+ *
+ * @param viewModel Injected by default via [org.koin.compose.viewmodel.koinViewModel].
+ */
 @Composable
 fun ChatScreen(
     viewModel: ChatViewModel = koinViewModel()
@@ -51,6 +58,14 @@ fun ChatScreen(
     )
 }
 
+/**
+ * Stateless chat UI driven by [ChatUiState] and [ChatEvent].
+ *
+ * Use this overload in previews and tests; production code typically uses [ChatScreen].
+ *
+ * @param uiState Current MVI state to render.
+ * @param onEvent Callback to dispatch intents to the ViewModel.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ChatScreenContent(

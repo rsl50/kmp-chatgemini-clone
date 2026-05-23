@@ -7,6 +7,12 @@ import org.koin.android.ext.koin.androidLogger
 import org.koin.core.context.startKoin
 import org.koin.core.logger.Level
 
+/**
+ * Application class that starts Koin with Android-specific configuration.
+ *
+ * Injects `GEMINI_API_KEY` from [BuildConfig] (sourced from `local.properties` at build time)
+ * into Koin properties for [br.com.robsonlima.chatkmp.data.remote.GeminiApiService].
+ */
 class ChatApplication : Application() {
     override fun onCreate() {
         super.onCreate()

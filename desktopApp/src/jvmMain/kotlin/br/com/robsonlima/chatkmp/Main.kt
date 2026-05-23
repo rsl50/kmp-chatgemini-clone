@@ -10,6 +10,9 @@ import org.koin.core.context.startKoin
 import org.koin.core.logger.PrintLogger
 import java.io.File
 
+/**
+ * Desktop (JVM) entry point: resolves the Gemini API key, starts Koin, and launches a Compose window.
+ */
 fun main() {
     val apiKey = resolveGoogleAiStudioApiKey()
 
@@ -40,6 +43,11 @@ fun main() {
     }
 }
 
+/**
+ * Resolves `GEMINI_API_KEY` from environment variable, JVM system property, or `local.properties`.
+ *
+ * Search order: `GEMINI_API_KEY` env → `-DGEMINI_API_KEY` → `local.properties` in cwd or parents.
+ */
 private fun resolveGoogleAiStudioApiKey(): String = sequenceOf(
     System.getenv("GEMINI_API_KEY"),
     System.getProperty("GEMINI_API_KEY"),

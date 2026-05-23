@@ -15,6 +15,15 @@ private val DarkColorScheme = darkColorScheme(
     onSurface = Color(0xFFECECF1)
 )
 
+/**
+ * Android Material 3 theme wrapper aligned with the Gemini-inspired dark palette.
+ *
+ * [ChatScreen] applies its own colors; this theme mainly sets defaults for Material components
+ * used outside the shared module on Android.
+ *
+ * @param darkTheme Currently unused; always applies [DarkColorScheme].
+ * @param content Root composable content.
+ */
 @Composable
 fun AppTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),

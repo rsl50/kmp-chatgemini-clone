@@ -13,6 +13,15 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.serialization.json.Json
 
+/**
+ * HTTP client wrapper for Google AI Studio (Gemini) streaming completions.
+ *
+ * Uses `streamGenerateContent` with Server-Sent Events (`alt=sse`). Each `data:` line
+ * is parsed as [GeminiResponse] and the first text part is emitted to the [Flow].
+ *
+ * @param httpClient Ktor [HttpClient] configured in [br.com.robsonlima.chatkmp.di.networkModule].
+ * @param apiKey Google AI Studio API key; must be non-blank or [streamCompletion] fails fast.
+ */
 class GeminiApiService(
     private val httpClient: HttpClient,
     private val apiKey: String
@@ -28,6 +37,13 @@ class GeminiApiService(
         isLenient = true
     }
 
+    /**
+     * Calls Gemini with streaming enabled and emits assistant text fragments.
+     *
+     * @param request Conversation encoded as [GeminiRequest].
+     * @return Cold [Flow] of decoded text chunks from SSE or a single JSON fallback.
+     * @throws IllegalStateException If [apiKey] is blank or the HTTP status is not successful.
+     */
     fun streamCompletion(request: GeminiRequest): Flow<String> = flow {
         if (apiKey.isBlank()) {
             throw IllegalStateException(
