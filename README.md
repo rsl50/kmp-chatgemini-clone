@@ -12,8 +12,12 @@
 
 > Inspirado em [felipeAguiarCode/node-react-chatgpt-clone](https://github.com/felipeAguiarCode/node-react-chatgpt-clone), reescrito do zero em Kotlin Multiplatform com **Claude Code and Cursor** — **um único codebase, múltiplas plataformas**.
 
-![Preview](docs/preview.png)
-
+<p align="center">
+  <img 
+    src=".github/assets/preview.png"
+    width="1024"  
+  />
+</p>
 </div>
 
 ---
